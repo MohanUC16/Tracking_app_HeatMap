@@ -10,12 +10,14 @@
         <maps:Map
             x:Name="HeatMap"
             MapType="Street"
-            IsShowingUser="False" />
+            IsShowingUser="False"
+            ZIndex="0" />
 
         <Grid
             Padding="16"
             RowDefinitions="Auto,*,Auto"
-            RowSpacing="0">
+            RowSpacing="0"
+            ZIndex="1">
             <Border
                 Grid.Row="0"
                 Padding="16,14"

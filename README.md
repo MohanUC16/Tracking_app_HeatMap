@@ -40,6 +40,7 @@ foreground-only and stops when the user taps **Stop tracking**.
 - `Models/LocationSample.cs` — persisted location record.
 - `Platforms/Android/AndroidManifest.xml` — Android permissions and Maps key.
 - `Platforms/iOS/Info.plist` — iOS location permission purpose text.
+- `Artifacts/location-heatmap-simulator.png` — screenshot captured from the running iOS simulator. Its saved route uses simulator-only sample records, not a real user's GPS history.
 
 ## Repository
 
