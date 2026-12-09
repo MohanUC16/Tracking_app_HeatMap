@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="LocationHeatmap.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+    BackgroundColor="#F4F6FA"
+    NavigationPage.HasNavigationBar="False">
+    <Grid>
+        <maps:Map
+            x:Name="HeatMap"
+            MapType="Street"
+            IsShowingUser="False" />
+
+        <Grid
+            Padding="16"
+            RowDefinitions="Auto,*,Auto"
+            RowSpacing="0">
+            <Border
+                Grid.Row="0"
+                Padding="16,14"
+                BackgroundColor="White"
+                Stroke="#E8ECF2"
+                StrokeShape="RoundRectangle 18">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Location Heatmap"
+                        TextColor="#182230"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Padding="12,7"
+                        BackgroundColor="#F1EDFF"
+                        Clicked="OnCenterClicked"
+                        CornerRadius="12"
+                        FontSize="13"
+                        Text="Center"
+                        TextColor="#512BD4" />
+                    <Label
+                        x:Name="StatusLabel"
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0,6,0,0"
+                        FontSize="13"
+                        Text="Ready to record your route"
+                        TextColor="#667085" />
+                </Grid>
+            </Border>
+
+            <Border
+                Grid.Row="2"
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E8ECF2"
+                StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            x:Name="CountLabel"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            Text="0 saved locations"
+                            TextColor="#182230"
+                            VerticalOptions="Center" />
+                        <Button
+                            Grid.Column="1"
+                            Padding="8,4"
+                            BackgroundColor="Transparent"
+                            Clicked="OnClearClicked"
+                            FontSize="13"
+                            Text="Clear"
+                            TextColor="#667085" />
+                    </Grid>
+                    <Button
+                        x:Name="TrackingButton"
+                        BackgroundColor="#512BD4"
+                        Clicked="OnTrackingClicked"
+                        CornerRadius="13"
+                        FontAttributes="Bold"
+                        HeightRequest="48"
+                        Text="Start tracking"
+                        TextColor="White" />
+                    <Label
+                        FontSize="12"
+                        HorizontalTextAlignment="Center"
+                        Text="Location samples are stored on this device."
+                        TextColor="#667085" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
